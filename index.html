@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101820">
+  <meta name="description" content="卓貝育的個人介紹頁，分享興趣與喜歡的事物。">
+  <title>卓貝育｜個人介紹</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #101820;
+      --panel: rgba(25, 38, 47, .82);
+      --text: #edf4f5;
+      --muted: #a8b8bd;
+      --accent: #70e0c0;
+      --line: rgba(216, 239, 239, .13);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 85% 12%, rgba(45, 126, 117, .23), transparent 34rem),
+        radial-gradient(ellipse at 8% 80%, rgba(49, 91, 119, .2), transparent 30rem),
+        var(--bg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
+      line-height: 1.7;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1080px, calc(100% - 40px)); margin: 0 auto; }
+    header { padding: 26px 0; }
+    nav { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { font-weight: 800; letter-spacing: .12em; }
+    .brand span { color: var(--accent); }
+    .nav-note { color: var(--muted); font-size: .9rem; }
+    main { padding: 72px 0 90px; }
+    .hero { display: grid; grid-template-columns: 1.25fr .75fr; align-items: center; gap: 52px; }
+    .eyebrow { color: var(--accent); font-size: .82rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
+    h1 { margin: 12px 0 16px; font-size: clamp(3.4rem, 9vw, 6.6rem); line-height: 1.05; letter-spacing: -.055em; }
+    h1 span { color: var(--accent); }
+    .intro { max-width: 580px; color: var(--muted); font-size: 1.1rem; }
+    .hero-art {
+      min-height: 330px; display: grid; place-items: center; position: relative; overflow: hidden;
+      border: 1px solid var(--line); border-radius: 28px; background: linear-gradient(145deg, rgba(112,224,192,.12), rgba(255,255,255,.025));
+    }
+    .hero-art::before, .hero-art::after { content: ""; position: absolute; border: 1px solid rgba(112,224,192,.3); border-radius: 50%; width: 230px; height: 230px; }
+    .hero-art::after { width: 290px; height: 290px; border-color: rgba(112,224,192,.13); }
+    .wheel { width: 150px; height: 150px; border: 5px solid var(--accent); border-radius: 50%; position: relative; z-index: 1; box-shadow: 0 0 45px rgba(112,224,192,.13); }
+    .wheel::before, .wheel::after { content: ""; position: absolute; background: rgba(112,224,192,.8); }
+    .wheel::before { width: 2px; height: 100%; left: 50%; top: 0; }
+    .wheel::after { height: 2px; width: 100%; top: 50%; left: 0; }
+    .wheel-mark { position: absolute; z-index: 2; color: var(--accent); font-size: 2.2rem; font-weight: 800; }
+    section { margin-top: 92px; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 24px; }
+    h2 { margin: 0; font-size: clamp(1.8rem, 4vw, 2.5rem); letter-spacing: -.03em; }
+    .section-heading p { margin: 0; color: var(--muted); }
+    .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .card { padding: 25px 21px; min-height: 190px; border: 1px solid var(--line); border-radius: 18px; background: var(--panel); transition: transform .2s ease, border-color .2s ease; }
+    .card:hover { transform: translateY(-5px); border-color: rgba(112,224,192,.55); }
+    .icon { font-size: 2rem; display: block; margin-bottom: 18px; }
+    .card h3 { margin: 0 0 7px; font-size: 1.15rem; }
+    .card p { margin: 0; color: var(--muted); font-size: .92rem; }
+    .about { display: grid; grid-template-columns: .8fr 1.2fr; gap: 26px; }
+    .about-label, .about-copy { padding: 30px; border: 1px solid var(--line); border-radius: 20px; background: var(--panel); }
+    .about-label strong { display: block; color: var(--accent); font-size: 2.4rem; line-height: 1.2; }
+    .about-label span { color: var(--muted); }
+    .about-copy p { margin: 0; color: var(--muted); }
+    footer { border-top: 1px solid var(--line); padding: 24px 0 34px; color: var(--muted); font-size: .85rem; text-align: center; }
+    @media (max-width: 760px) {
+      main { padding-top: 42px; }
+      .hero, .about { grid-template-columns: 1fr; gap: 28px; }
+      .hero-art { min-height: 250px; }
+      .cards { grid-template-columns: repeat(2, 1fr); }
+      section { margin-top: 68px; }
+      .section-heading { display: block; }
+      .section-heading p { margin-top: 7px; }
+    }
+    @media (max-width: 420px) {
+      .wrap { width: min(100% - 28px, 1080px); }
+      .cards { grid-template-columns: 1fr; }
+      .card { min-height: auto; }
+      .nav-note { font-size: .78rem; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; } }
+  </style>
+</head>
+<body>
+  <header class="wrap">
+    <nav aria-label="主要導覽">
+      <a class="brand" href="#top">BEIYU<span>.</span></a>
+      <span class="nav-note">PERSONAL PROFILE / 個人介紹</span>
+    </nav>
+  </header>
+
+  <main class="wrap" id="top">
+    <div class="hero">
+      <div>
+        <div class="eyebrow">Hello, nice to meet you</div>
+        <h1>卓貝育<span>。</span></h1>
+        <p class="intro">喜歡騎車、遊戲與閱讀，也熱衷於動手研究和修理各種東西。對有興趣的事物，總想親自了解它的原理。</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="wheel"></div>
+        <div class="wheel-mark">B</div>
+      </div>
+    </div>
+
+    <section aria-labelledby="interests-title">
+      <div class="section-heading">
+        <h2 id="interests-title">我的興趣</h2>
+        <p>生活裡喜歡投入的幾件事</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <span class="icon" aria-hidden="true">🚴</span>
+          <h3>騎自行車</h3>
+          <p>享受踩踏前進、探索不同路線的感覺。</p>
+        </article>
+        <article class="card">
+          <span class="icon" aria-hidden="true">🎮</span>
+          <h3>打遊戲</h3>
+          <p>在遊戲世界裡挑戰自己，享受遊玩的樂趣。</p>
+        </article>
+        <article class="card">
+          <span class="icon" aria-hidden="true">📖</span>
+          <h3>看漫畫</h3>
+          <p>透過畫面與故事，體驗不同的世界。</p>
+        </article>
+        <article class="card">
+          <span class="icon" aria-hidden="true">📚</span>
+          <h3>看小說</h3>
+          <p>喜歡閱讀文字，跟著故事展開想像。</p>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="about-title">
+      <div class="section-heading">
+        <h2 id="about-title">關於我</h2>
+        <p>喜歡動手，也喜歡弄懂原理</p>
+      </div>
+      <div class="about">
+        <div class="about-label">
+          <strong>動手實作</strong>
+          <span>Hands-on learner</span>
+        </div>
+        <div class="about-copy">
+          <p>我擅長修理東西，遇到故障或有趣的物件時，會想研究問題出在哪裡，再試著找出解決方法。比起只看結果，我更喜歡親自動手、一步步理解其中的原理。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">© <span id="year"></span> 卓貝育 · Personal Page</div>
+  </footer>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
